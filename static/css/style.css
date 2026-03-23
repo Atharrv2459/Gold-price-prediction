@@ -1,0 +1,563 @@
+/* Gold Price Prediction - Stylesheet */
+
+:root {
+    --gold-primary: #FFD700;
+    --gold-dark: #B8860B;
+    --gold-light: #FFF8DC;
+    --dark-bg: #1a1a2e;
+    --darker-bg: #16213e;
+    --card-bg: #0f3460;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --success: #00ff88;
+    --danger: #ff4757;
+    --gradient-gold: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background: var(--darker-bg);
+    padding: 30px 0;
+    text-align: center;
+    border-bottom: 3px solid var(--gold-primary);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.gold-icon {
+    font-size: 3rem;
+    color: var(--gold-primary);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.logo h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.tagline {
+    color: var(--text-secondary);
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+/* Main Content */
+.main-content {
+    padding: 40px 0;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tab-btn {
+    background: var(--card-bg);
+    border: 2px solid transparent;
+    padding: 20px 30px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 200px;
+}
+
+.tab-btn:hover {
+    border-color: var(--gold-primary);
+    transform: translateY(-5px);
+}
+
+.tab-btn.active {
+    background: var(--gradient-gold);
+    border-color: var(--gold-primary);
+}
+
+.tab-btn.active .tab-text,
+.tab-btn.active .tab-desc {
+    color: var(--dark-bg);
+}
+
+.tab-icon {
+    font-size: 2rem;
+}
+
+.tab-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.tab-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Tab Contents */
+.tab-contents {
+    position: relative;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card */
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card-header {
+    background: rgba(255, 215, 0, 0.1);
+    padding: 25px 30px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.card-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: var(--gold-primary);
+}
+
+.card-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* Forms */
+.prediction-form {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.form-group input {
+    padding: 15px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.form-group input::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-group small {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.date-group {
+    max-width: 400px;
+    margin: 0 auto 25px;
+}
+
+.date-group input {
+    width: 100%;
+}
+
+/* Button */
+.btn-predict {
+    background: var(--gradient-gold);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.btn-predict:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* Result Box */
+.result-box {
+    margin-top: 30px;
+    padding: 30px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 15px;
+    border: 2px solid var(--gold-primary);
+    text-align: center;
+}
+
+.result-box.hidden {
+    display: none;
+}
+
+.result-content h3 {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.price-display {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.currency {
+    font-size: 2rem;
+    color: var(--gold-primary);
+}
+
+.price-value {
+    font-size: 4rem;
+    font-weight: 700;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.unit {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.forecast-date {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.forecast-date span {
+    color: var(--gold-primary);
+    font-weight: 600;
+}
+
+/* Metrics */
+.metrics {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 15px 25px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.metric-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold-primary);
+}
+
+/* Trend Display */
+.trend-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.trend-icon {
+    font-size: 3rem;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.trend-display.up .trend-icon {
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--success);
+}
+
+.trend-display.down .trend-icon {
+    background: rgba(255, 71, 87, 0.2);
+    color: var(--danger);
+}
+
+.trend-text {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.trend-display.up .trend-text {
+    color: var(--success);
+}
+
+.trend-display.down .trend-text {
+    color: var(--danger);
+}
+
+.confidence {
+    margin-bottom: 15px;
+}
+
+.confidence-label {
+    color: var(--text-secondary);
+}
+
+.confidence-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold-primary);
+}
+
+.accuracy-badge {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50px;
+    color: var(--text-secondary);
+}
+
+.accuracy-badge span {
+    color: var(--success);
+    font-weight: 600;
+}
+
+/* Info Section */
+.info-section {
+    margin-top: 50px;
+}
+
+.info-section h3 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: var(--gold-primary);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid var(--gold-primary);
+}
+
+.info-card h4 {
+    color: var(--gold-primary);
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Footer */
+.footer {
+    background: var(--darker-bg);
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+    margin-top: 50px;
+}
+
+.footer p {
+    color: var(--text-secondary);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-overlay.hidden {
+    display: none;
+}
+
+.loader {
+    text-align: center;
+}
+
+.loader-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 215, 0, 0.2);
+    border-top-color: var(--gold-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader p {
+    color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .logo h1 {
+        font-size: 1.8rem;
+    }
+
+    .gold-icon {
+        font-size: 2rem;
+    }
+
+    .tabs {
+        gap: 10px;
+    }
+
+    .tab-btn {
+        padding: 15px 20px;
+        min-width: 150px;
+    }
+
+    .price-value {
+        font-size: 2.5rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tab-btn {
+        width: 100%;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .btn-predict {
+        width: 100%;
+    }
+}
