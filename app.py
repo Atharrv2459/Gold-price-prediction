@@ -97,9 +97,14 @@ def train_arima_model():
     data = data.sort_index()
 
     print("Training ARIMA model with optimized parameters...")
-    # Use pre-determined ARIMA order (2,1,2) for faster training
-    # This was determined through previous auto_arima runs
-    model = ARIMA(data['Price'], order=(2, 1, 2))
+    # ARIMA(5,2,0) avoids the near-flat long-range behavior seen with (2,1,2)
+    # on this dataset and gives date-wise variation in forecasts.
+    model = ARIMA(
+        data['Price'].astype(float),
+        order=(5, 2, 0),
+        enforce_stationarity=False,
+        enforce_invertibility=False
+    )
     model_fit = model.fit()
 
     # Forecast for next 2 years (730 days)
@@ -108,7 +113,9 @@ def train_arima_model():
 
     last_date = data.index[-1]
     future_dates = pd.date_range(start=last_date, periods=forecast_steps+1, freq='D')[1:]
-    arima_forecast_df = pd.DataFrame({'Date': future_dates, 'Forecasted_Price': forecast}).set_index('Date')
+    arima_forecast_df = pd.DataFrame(
+        {'Date': future_dates, 'Forecasted_Price': forecast}
+    ).set_index('Date')
 
     print("ARIMA Model Trained Successfully!")
     return True
@@ -172,7 +179,7 @@ def predict_arima():
 
     try:
         data = request.json
-        user_date = pd.to_datetime(data['date'])
+        user_date = pd.to_datetime(data['date']).normalize()
 
         if user_date in arima_forecast_df.index:
             predicted_price = arima_forecast_df.loc[user_date, 'Forecasted_Price']
@@ -182,7 +189,7 @@ def predict_arima():
                 'predicted_price': round(predicted_price, 2)
             })
         else:
-            # Find nearest available date
+            # Return a clear range error when date is outside available forecast window.
             min_date = arima_forecast_df.index.min()
             max_date = arima_forecast_df.index.max()
             return jsonify({
