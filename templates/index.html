@@ -1,233 +1,311 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gold Price Prediction System</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <!-- Header -->
     <header class="header">
-        <div class="container">
-            <div class="logo">
-            
-                <h1>Gold Price Prediction</h1>
-            </div>
-            
+      <div class="container">
+        <div class="logo">
+          <h1>Gold Price Prediction</h1>
         </div>
+      </div>
     </header>
 
     <!-- Main Content -->
     <main class="main-content">
-        <div class="container">
-            <!-- Model Selection Tabs -->
-            <div class="tabs">
-                <button class="tab-btn active" data-tab="linear">
-                    <span class="tab-icon">&#128200;</span>
-                    <span class="tab-text">Linear Regression</span>
-                    <span class="tab-desc">Predict Price</span>
-                </button>
-                <button class="tab-btn" data-tab="arima">
-                    <span class="tab-icon">&#128197;</span>
-                    <span class="tab-text">ARIMA Model</span>
-                    <span class="tab-desc">Future Forecast</span>
-                </button>
-                <button class="tab-btn" data-tab="logistic">
-                    <span class="tab-icon">&#128202;</span>
-                    <span class="tab-text">Logistic Regression</span>
-                    <span class="tab-desc">Trend Prediction</span>
-                </button>
-            </div>
-
-            <!-- Tab Contents -->
-            <div class="tab-contents">
-                <!-- Linear Regression Tab -->
-                <div class="tab-content active" id="linear">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Predict Gold Price</h2>
-                            <p>Uses market indicators (SPX, USO, SLV, EUR/USD) to predict gold price</p>
-                        </div>
-                        <div class="card-body">
-                            <form id="linear-form" class="prediction-form">
-                                <div class="form-grid">
-                                    <div class="form-group">
-                                        <label for="linear-spx">SPX (S&P 500 Index)</label>
-                                        <input type="number" id="linear-spx" name="spx" step="0.01" placeholder="e.g., 1500.00" required>
-                                        <small>Current S&P 500 value</small>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="linear-uso">USO (Oil ETF)</label>
-                                        <input type="number" id="linear-uso" name="uso" step="0.01" placeholder="e.g., 75.00" required>
-                                        <small>US Oil Fund price</small>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="linear-slv">SLV (Silver ETF)</label>
-                                        <input type="number" id="linear-slv" name="slv" step="0.01" placeholder="e.g., 15.00" required>
-                                        <small>iShares Silver Trust price</small>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="linear-eur">EUR/USD</label>
-                                        <input type="number" id="linear-eur" name="eur_usd" step="0.0001" placeholder="e.g., 1.4500" required>
-                                        <small>Euro to USD exchange rate</small>
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn-predict">
-                                    <span>Predict Gold Price</span>
-                                    <span class="btn-icon">&#8594;</span>
-                                </button>
-                            </form>
-                            <div id="linear-result" class="result-box hidden">
-                                <div class="result-content">
-                                    <h3>Predicted Gold Price</h3>
-                                    <div class="price-display">
-                                        <span class="currency">$</span>
-                                        <span class="price-value" id="linear-price">0.00</span>
-                                    </div>
-                                    <div class="metrics">
-                                        <div class="metric">
-                                            <span class="metric-label">MAE</span>
-                                            <span class="metric-value" id="linear-mae">-</span>
-                                        </div>
-                                        <div class="metric">
-                                            <span class="metric-label">RMSE</span>
-                                            <span class="metric-value" id="linear-rmse">-</span>
-                                        </div>
-                                        <div class="metric">
-                                            <span class="metric-label">R² Score</span>
-                                            <span class="metric-value" id="linear-r2">-</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ARIMA Tab -->
-                <div class="tab-content" id="arima">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Future Gold Price Forecast</h2>
-                            <p>Uses ARIMA time-series model to predict gold prices for future dates (2025-2027)</p>
-                        </div>
-                        <div class="card-body">
-                            <form id="arima-form" class="prediction-form">
-                                <div class="form-group date-group">
-                                    <label for="arima-date">Select Future Date</label>
-                                    <input type="date" id="arima-date" name="date" required>
-                                    <small>Choose a date between 2025 and 2027</small>
-                                </div>
-                                <button type="submit" class="btn-predict">
-                                    <span>Get Price Forecast</span>
-                                    <span class="btn-icon">&#8594;</span>
-                                </button>
-                            </form>
-                            <div id="arima-result" class="result-box hidden">
-                                <div class="result-content">
-                                    <h3>Forecasted Gold Price</h3>
-                                    <p class="forecast-date">For: <span id="arima-forecast-date">-</span></p>
-                                    <div class="price-display inr">
-                                        <span class="currency">&#8377;</span>
-                                        <span class="price-value" id="arima-price">0.00</span>
-                                        <span class="unit">per 10g</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Logistic Regression Tab -->
-                <div class="tab-content" id="logistic">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2>Gold Price Direction Prediction</h2>
-                            <p>Predicts whether gold price will INCREASE or DECREASE tomorrow</p>
-                        </div>
-                        <div class="card-body">
-                            <form id="logistic-form" class="prediction-form">
-                                <div class="form-grid">
-                                    <div class="form-group">
-                                        <label for="logistic-spx">SPX (S&P 500 Index)</label>
-                                        <input type="number" id="logistic-spx" name="spx" step="0.01" placeholder="e.g., 1500.00" required>
-                                        <small>Current S&P 500 value</small>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="logistic-uso">USO (Oil ETF)</label>
-                                        <input type="number" id="logistic-uso" name="uso" step="0.01" placeholder="e.g., 75.00" required>
-                                        <small>US Oil Fund price</small>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="logistic-slv">SLV (Silver ETF)</label>
-                                        <input type="number" id="logistic-slv" name="slv" step="0.01" placeholder="e.g., 15.00" required>
-                                        <small>iShares Silver Trust price</small>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="logistic-eur">EUR/USD</label>
-                                        <input type="number" id="logistic-eur" name="eur_usd" step="0.0001" placeholder="e.g., 1.4500" required>
-                                        <small>Euro to USD exchange rate</small>
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn-predict">
-                                    <span>Predict Trend</span>
-                                    <span class="btn-icon">&#8594;</span>
-                                </button>
-                            </form>
-                            <div id="logistic-result" class="result-box hidden">
-                                <div class="result-content">
-                                    <h3>Price Direction Prediction</h3>
-                                    <div class="trend-display" id="trend-display">
-                                        <span class="trend-icon" id="trend-icon">&#8593;</span>
-                                        <span class="trend-text" id="trend-text">INCREASE</span>
-                                    </div>
-                                    <div class="confidence">
-                                        <span class="confidence-label">Confidence:</span>
-                                        <span class="confidence-value" id="logistic-confidence">0%</span>
-                                    </div>
-                                    <div class="accuracy-badge">
-                                        Model Accuracy: <span id="logistic-accuracy">-</span>%
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Info Section -->
-            <div class="info-section">
-                <h3>About the Models</h3>
-                <div class="info-grid">
-                    <div class="info-card">
-                        <h4>Linear Regression</h4>
-                        <p>Predicts gold price based on market indicators like S&P 500, Oil prices, Silver prices, and EUR/USD exchange rate. Uses historical data from 2008-2018.</p>
-                    </div>
-                    <div class="info-card">
-                        <h4>ARIMA Model</h4>
-                        <p>Time-series forecasting model that analyzes historical gold price patterns to predict future prices. Trained on daily gold prices from 2015-2025.</p>
-                    </div>
-                    <div class="info-card">
-                        <h4>Logistic Regression</h4>
-                        <p>Classification model that predicts whether gold price will go UP or DOWN the next day based on current market conditions.</p>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <!-- Model Selection Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="linear">
+            <span class="tab-icon">&#128200;</span>
+            <span class="tab-text">Linear Regression</span>
+            <span class="tab-desc">Predict Price</span>
+          </button>
+          <button class="tab-btn" data-tab="arima">
+            <span class="tab-icon">&#128197;</span>
+            <span class="tab-text">ARIMA Model</span>
+            <span class="tab-desc">Future Forecast</span>
+          </button>
+          <button class="tab-btn" data-tab="logistic">
+            <span class="tab-icon">&#128202;</span>
+            <span class="tab-text">Logistic Regression</span>
+            <span class="tab-desc">Trend Prediction</span>
+          </button>
         </div>
-    </main>
 
-   
+        <!-- Tab Contents -->
+        <div class="tab-contents">
+          <!-- Linear Regression Tab -->
+          <div class="tab-content active" id="linear">
+            <div class="card">
+              <div class="card-header">
+                <h2>Predict Gold Price</h2>
+                <p>
+                  Uses market indicators (SPX, USO, SLV, EUR/USD) to predict
+                  gold price
+                </p>
+              </div>
+              <div class="card-body">
+                <form id="linear-form" class="prediction-form">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="linear-spx">SPX (S&P 500 Index)</label>
+                      <input
+                        type="number"
+                        id="linear-spx"
+                        name="spx"
+                        step="0.01"
+                        placeholder="e.g., 1500.00"
+                        required
+                      />
+                      <small>Current S&P 500 value</small>
+                    </div>
+                    <div class="form-group">
+                      <label for="linear-uso">USO (Oil ETF)</label>
+                      <input
+                        type="number"
+                        id="linear-uso"
+                        name="uso"
+                        step="0.01"
+                        placeholder="e.g., 75.00"
+                        required
+                      />
+                      <small>US Oil Fund price</small>
+                    </div>
+                    <div class="form-group">
+                      <label for="linear-slv">SLV (Silver ETF)</label>
+                      <input
+                        type="number"
+                        id="linear-slv"
+                        name="slv"
+                        step="0.01"
+                        placeholder="e.g., 15.00"
+                        required
+                      />
+                      <small>iShares Silver Trust price</small>
+                    </div>
+                    <div class="form-group">
+                      <label for="linear-eur">EUR/USD</label>
+                      <input
+                        type="number"
+                        id="linear-eur"
+                        name="eur_usd"
+                        step="0.0001"
+                        placeholder="e.g., 1.4500"
+                        required
+                      />
+                      <small>Euro to USD exchange rate</small>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn-predict">
+                    <span>Predict Gold Price</span>
+                    <span class="btn-icon">&#8594;</span>
+                  </button>
+                </form>
+                <div id="linear-result" class="result-box hidden">
+                  <div class="result-content">
+                    <h3>Predicted Gold Price</h3>
+                    <div class="price-display">
+                      <span class="currency">$</span>
+                      <span class="price-value" id="linear-price">0.00</span>
+                    </div>
+                    <div class="metrics">
+                      <div class="metric">
+                        <span class="metric-label">MAE</span>
+                        <span class="metric-value" id="linear-mae">-</span>
+                      </div>
+                      <div class="metric">
+                        <span class="metric-label">RMSE</span>
+                        <span class="metric-value" id="linear-rmse">-</span>
+                      </div>
+                      <div class="metric">
+                        <span class="metric-label">R² Score</span>
+                        <span class="metric-value" id="linear-r2">-</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARIMA Tab -->
+          <div class="tab-content" id="arima">
+            <div class="card">
+              <div class="card-header">
+                <h2>Future Gold Price Forecast</h2>
+                <p>
+                  Uses ARIMA time-series model to predict gold prices for future
+                  dates (2025-2027)
+                </p>
+              </div>
+              <div class="card-body">
+                <form id="arima-form" class="prediction-form">
+                  <div class="form-group date-group">
+                    <label for="arima-date">Select Future Date</label>
+                    <input type="date" id="arima-date" name="date" required />
+                    <small>Choose a date between 2025 and 2027</small>
+                  </div>
+                  <button type="submit" class="btn-predict">
+                    <span>Get Price Forecast</span>
+                    <span class="btn-icon">&#8594;</span>
+                  </button>
+                </form>
+                <div id="arima-result" class="result-box hidden">
+                  <div class="result-content">
+                    <h3>Forecasted Gold Price</h3>
+                    <p class="forecast-date">
+                      For: <span id="arima-forecast-date">-</span>
+                    </p>
+                    <div class="price-display inr">
+                      <span class="currency">&#8377;</span>
+                      <span class="price-value" id="arima-price">0.00</span>
+                      <span class="unit">per 10g</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logistic Regression Tab -->
+          <div class="tab-content" id="logistic">
+            <div class="card">
+              <div class="card-header">
+                <h2>Gold Price Direction Prediction</h2>
+                <p>
+                  Predicts whether gold price will INCREASE or DECREASE tomorrow
+                </p>
+              </div>
+              <div class="card-body">
+                <form id="logistic-form" class="prediction-form">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="logistic-spx">SPX (S&P 500 Index)</label>
+                      <input
+                        type="number"
+                        id="logistic-spx"
+                        name="spx"
+                        step="0.01"
+                        placeholder="e.g., 1500.00"
+                        required
+                      />
+                      <small>Current S&P 500 value</small>
+                    </div>
+                    <div class="form-group">
+                      <label for="logistic-uso">USO (Oil ETF)</label>
+                      <input
+                        type="number"
+                        id="logistic-uso"
+                        name="uso"
+                        step="0.01"
+                        placeholder="e.g., 75.00"
+                        required
+                      />
+                      <small>US Oil Fund price</small>
+                    </div>
+                    <div class="form-group">
+                      <label for="logistic-slv">SLV (Silver ETF)</label>
+                      <input
+                        type="number"
+                        id="logistic-slv"
+                        name="slv"
+                        step="0.01"
+                        placeholder="e.g., 15.00"
+                        required
+                      />
+                      <small>iShares Silver Trust price</small>
+                    </div>
+                    <div class="form-group">
+                      <label for="logistic-eur">EUR/USD</label>
+                      <input
+                        type="number"
+                        id="logistic-eur"
+                        name="eur_usd"
+                        step="0.0001"
+                        placeholder="e.g., 1.4500"
+                        required
+                      />
+                      <small>Euro to USD exchange rate</small>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn-predict">
+                    <span>Predict Trend</span>
+                    <span class="btn-icon">&#8594;</span>
+                  </button>
+                </form>
+                <div id="logistic-result" class="result-box hidden">
+                  <div class="result-content">
+                    <h3>Price Direction Prediction</h3>
+                    <div class="trend-display" id="trend-display">
+                      <span class="trend-icon" id="trend-icon">&#8593;</span>
+                      <span class="trend-text" id="trend-text">INCREASE</span>
+                    </div>
+                    <!-- <div class="confidence"> -->
+                      <span class="confidence-label">Confidence:</span>
+                      <span class="confidence-value" id="logistic-confidence"
+                        >0%</span
+                      >
+                    </div>
+                    <div class="accuracy-badge">
+                      Model Accuracy: <span id="logistic-accuracy">-</span>%
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+          <h3>About the Models</h3>
+          <div class="info-grid">
+            <div class="info-card">
+              <h4>Linear Regression</h4>
+              <p>
+                Predicts gold price based on market indicators like S&P 500, Oil
+                prices, Silver prices, and EUR/USD exchange rate. Uses
+                historical data from 2008-2018.
+              </p>
+            </div>
+            <div class="info-card">
+              <h4>ARIMA Model</h4>
+              <p>
+                Time-series forecasting model that analyzes historical gold
+                price patterns to predict future prices. Trained on daily gold
+                prices from 2015-2025.
+              </p>
+            </div>
+            <div class="info-card">
+              <h4>Logistic Regression</h4>
+              <p>
+                Classification model that predicts whether gold price will go UP
+                or DOWN the next day based on current market conditions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
 
     <!-- Loading Overlay -->
     <div id="loading-overlay" class="loading-overlay hidden">
-        <div class="loader">
-            <div class="loader-spinner"></div>
-            <p>Processing prediction...</p>
-        </div>
+      <div class="loader">
+        <div class="loader-spinner"></div>
+        <p>Processing prediction...</p>
+      </div>
     </div>
 
     <script src="/static/js/script.js"></script>
-</body>
+  </body>
 </html>
